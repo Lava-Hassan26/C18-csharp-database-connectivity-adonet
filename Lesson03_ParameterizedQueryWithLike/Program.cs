@@ -10,9 +10,9 @@ namespace Lesson03_ParameterizedQueryWithLike
         static void SearchContactsStartsWith(string StartsWith)
         {
             SqlConnection connection = new SqlConnection(connectionString);
-            string query = "Select * from Contacts where FirstName Like ''+ @StartsWith +'%'";
+            string query = "Select * from Contacts where FirstName Like @StartsWith";
             SqlCommand command = new SqlCommand(query, connection);
-            command.Parameters.AddWithValue("@StartsWith", StartsWith);
+            command.Parameters.AddWithValue("@StartsWith", StartsWith + '%');
 
             SqlDataReader reader = null;
             try
@@ -61,9 +61,9 @@ namespace Lesson03_ParameterizedQueryWithLike
         static void SearchContactsEndsWith(string EndsWith)
         {
             SqlConnection connection = new SqlConnection(connectionString);
-            string query = "Select * from Contacts where FirstName Like '%'+ @EndsWith +''";
+            string query = "Select * from Contacts where FirstName Like @EndsWith";
             SqlCommand command = new SqlCommand(query, connection);
-            command.Parameters.AddWithValue("@EndsWith", EndsWith);
+            command.Parameters.AddWithValue("@EndsWith", '%' + EndsWith);
 
             SqlDataReader reader = null;
             try
@@ -112,9 +112,9 @@ namespace Lesson03_ParameterizedQueryWithLike
         static void SearchContactsContains(string Contains)
         {
             SqlConnection connection = new SqlConnection(connectionString);
-            string query = "Select * from Contacts where FirstName Like '%'+ @Contains +'%'";
+            string query = "Select * from Contacts where FirstName Like @Contains";
             SqlCommand command = new SqlCommand(query, connection);
-            command.Parameters.AddWithValue("@Contains", Contains);
+            command.Parameters.AddWithValue("@Contains", '%' + Contains + '%');
 
             SqlDataReader reader = null;
             try
