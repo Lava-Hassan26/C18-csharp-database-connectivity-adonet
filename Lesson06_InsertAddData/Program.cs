@@ -26,12 +26,12 @@ namespace Lesson06_InsertAddData
                            VALUES(@FirstName,@LastName,@Email,@Phone,@Address,@CountryID)";
 
             SqlCommand command = new SqlCommand(query, connection);
-            command.Parameters.AddWithValue("FirstName", contact.firstName);
-            command.Parameters.AddWithValue("LastName", contact.lastName);
-            command.Parameters.AddWithValue("Email", contact.email);
-            command.Parameters.AddWithValue("Phone", contact.phone);
-            command.Parameters.AddWithValue("Address", contact.address);
-            command.Parameters.AddWithValue("CountryID", contact.countryID);
+            command.Parameters.AddWithValue("@FirstName", contact.firstName);
+            command.Parameters.AddWithValue("@LastName", contact.lastName);
+            command.Parameters.AddWithValue("@Email", contact.email);
+            command.Parameters.AddWithValue("@Phone", contact.phone);
+            command.Parameters.AddWithValue("@Address", contact.address);
+            command.Parameters.AddWithValue("@CountryID", contact.countryID);
 
             try
             {
@@ -41,7 +41,7 @@ namespace Lesson06_InsertAddData
                 if(rowsAffected>0)
                     Console.WriteLine("Record Inserted Successfully");
                 else
-                    Console.WriteLine("Record insertion Faild");
+                    Console.WriteLine("Record insertion Failed");
             }
             catch (Exception ex)
             {
